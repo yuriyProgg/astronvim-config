@@ -1,0 +1,21 @@
+{
+  "Snippets for CMakePreset.json": {
+    "prefix": "initvcpkg",
+    "body": [
+      "{",
+      "\t\"version\": 2,",
+      "\t\"configurePresets\": [",
+      "\t\t{",
+      "\t\t\t\"name\": \"vcpkg\",",
+      "\t\t\t\"generator\": \"Ninja\",",
+      "\t\t\t\"binaryDir\": \"\\${sourceDir}/build\",",
+      "\t\t\t\"cacheVariables\": {",
+      "\t\t\t\t\"CMAKE_TOOLCHAIN_FILE\": \"\\$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake\"",
+      "\t\t\t}",
+      "\t\t}",
+      "\t]",
+      "}"
+    ],
+    "description": "Base config for vcpkg"
+  }
+}

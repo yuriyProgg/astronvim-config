@@ -8,6 +8,10 @@
       {
         "language": "cmake",
         "path": "./cmake.json"
+      },
+      {
+        "language": "json",
+        "path": "./cmakepresets.json"
       }
     ]
   }
