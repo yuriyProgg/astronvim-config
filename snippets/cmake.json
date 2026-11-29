@@ -1,8 +1,12 @@
 {
-  "Initialize CMake for Corporate Style (Headers in Src)": {
+  "Initialize CMake for Corporate Style (C++23 Modules)": {
     "prefix": "initcmake",
     "body": [
       "cmake_minimum_required(VERSION 4.5.1)",
+      "",
+      "set(CMAKE_CXX_COMPILER ${2|clang++,g++|})",
+      "set(CMAKE_C_COMPILER ${3|clang,gcc|})",
+      "",
       "project(${1:ProjectName} LANGUAGES CXX)",
       "",
       "set(CMAKE_CXX_STANDARD 23)",
@@ -11,11 +15,8 @@
       "",
       "set(CMAKE_EXPORT_COMPILE_COMMANDS ON)",
       "",
-      "set(CMAKE_CXX_COMPILER clang++)",
-      "set(CMAKE_C_COMPILER clang)",
-      "",
-      "file(GLOB_RECURSE HEADERS CONFIGURE_DEPENDS \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/*.h\")",
       "file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/*.cc\")",
+      "file(GLOB_RECURSE MODULES CONFIGURE_DEPENDS \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/*.ccm\")",
       "list(REMOVE_ITEM SOURCES \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/main.cc\")",
       "",
       "add_executable(${1:ProjectName} src/main.cc)",
@@ -23,15 +24,11 @@
       "target_sources(${1:ProjectName}",
       "\tPRIVATE",
       "\t\t\\${SOURCES}",
-      "\t\t\\${HEADERS}",
-      ")",
-      "",
-      "# Позволяет писать #include \"src/folder/file.h\" из любой точки проекта",
-      "target_include_directories(${1:ProjectName}",
       "\tPRIVATE",
-      "\t\t\"\\${CMAKE_CURRENT_SOURCE_DIR}\"",
+      "\t\tFILE_SET CXX_MODULES FILES",
+      "\t\t\t\\${MODULES}",
       ")"
     ],
-    "description": "Генерация CMakeLists.txt в стиле монорепозиториев крупных компаний (включение от корня)"
+    "description": "Генерация чистого модульного CMakeLists.txt (C++23, .cc + .ccm)"
   }
 }
