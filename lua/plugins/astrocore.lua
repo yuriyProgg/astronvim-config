@@ -73,5 +73,23 @@ return {
         -- ["<C-S>"] = false,
       },
     },
+    autocmds = {
+      -- Автоматическое закрытие неиспользуемых пустых буферов
+      clean_empty_buffers = {
+        {
+          event = "BufHidden",
+          desc = "Delete [No Name] buffers when hidden",
+          callback = function(event)
+            if vim.bo[event.buf].filetype == "" and vim.api.nvim_buf_get_name(event.buf) == "" then
+              vim.schedule(function()
+                if vim.api.nvim_buf_is_valid(event.buf) and not vim.bo[event.buf].modified then
+                  vim.api.nvim_buf_delete(event.buf, { force = true })
+                end
+              end)
+            end
+          end,
+        },
+      },
+    },
   },
 }

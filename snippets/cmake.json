@@ -1,0 +1,34 @@
+{
+  "Initialize CMake for Corporate Style (Headers in Src)": {
+    "prefix": "initcmake",
+    "body": [
+      "cmake_minimum_required(VERSION 4.5.1)",
+      "project(${1:ProjectName} LANGUAGES CXX)",
+      "",
+      "set(CMAKE_CXX_STANDARD 23)",
+      "set(CMAKE_CXX_STANDARD_REQUIRED ON)",
+      "set(CMAKE_CXX_EXTENSIONS OFF)",
+      "",
+      "set(CMAKE_EXPORT_COMPILE_COMMANDS ON)",
+      "",
+      "file(GLOB_RECURSE HEADERS CONFIGURE_DEPENDS \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/*.h\")",
+      "file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/*.cc\")",
+      "list(REMOVE_ITEM SOURCES \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/main.cc\")",
+      "",
+      "add_executable(${1:ProjectName} src/main.cc)",
+      "",
+      "target_sources(${1:ProjectName}",
+      "    PRIVATE",
+      "        \\${SOURCES}",
+      "        \\${HEADERS}",
+      ")",
+      "",
+      "# Позволяет писать #include \"src/folder/file.h\" из любой точки проекта",
+      "target_include_directories(${1:ProjectName}",
+      "    PRIVATE",
+      "        \"\\${CMAKE_CURRENT_SOURCE_DIR}\"",
+      ")"
+    ],
+    "description": "Генерация CMakeLists.txt в стиле монорепозиториев крупных компаний (включение от корня)"
+  }
+}

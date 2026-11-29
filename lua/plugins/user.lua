@@ -34,10 +34,10 @@ return {
   {
     "L3MON4D3/LuaSnip",
     config = function(plugin, opts)
-      -- В v6 дефолтная конфигурация вызывается стандартным методом Lazy:
-      local luasnip = require "luasnip"
-      luasnip.setup(opts)
-      luasnip.filetype_extend("javascript", { "javascriptreact" })
+      require "astronvim.plugins.configs.luasnip"(plugin, opts)
+      require("luasnip.loaders.from_vscode").lazy_load {
+        paths = { vim.fn.stdpath "config" .. "/snippets" },
+      }
     end,
   },
 
