@@ -1,11 +1,11 @@
 {
   "Initialize CMake for Corporate Style (C++23 Modules)": {
-    "prefix": "initcmake",
+    "prefix": "initcmakemodules",
     "body": [
       "cmake_minimum_required(VERSION 4.5.1)",
       "",
-      "set(CMAKE_CXX_COMPILER ${2|clang++,g++|})",
-      "set(CMAKE_C_COMPILER ${3|clang,gcc|})",
+      "set(CMAKE_CXX_COMPILER g++)",
+      "set(CMAKE_C_COMPILER gcc)",
       "",
       "project(${1:ProjectName} LANGUAGES CXX)",
       "",
@@ -30,5 +30,37 @@
       ")"
     ],
     "description": "Генерация чистого модульного CMakeLists.txt (C++23, .cc + .ccm)"
+  },
+  "Initialize CMake For Corporate Style (C++23 Modern Headers)": {
+    "prefix": "initcmakeheaders",
+    "body": [
+      "cmake_minimum_required(VERSION 4.5.1)",
+      "",
+      "set(CMAKE_CXX_COMPILER clang++)",
+      "set(CMAKE_C_COMPILER clang)",
+      "",
+      "project(${1:ProjectName} LANGUAGES CXX)",
+      "",
+      "set(CMAKE_CXX_STANDARD 23)",
+      "set(CMAKE_CXX_STANDARD_REQUIRED ON)",
+      "set(CMAKE_CXX_EXTENSIONS OFF)",
+      "",
+      "set(CMAKE_EXPORT_COMPILE_COMMANDS ON)",
+      "",
+      "file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/*.cc\")",
+      "file(GLOB_RECURSE MODULES CONFIGURE_DEPENDS \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/*.h\")",
+      "list(REMOVE_ITEM SOURCES \"\\${CMAKE_CURRENT_SOURCE_DIR}/src/main.cc\")",
+      "",
+      "add_executable(${1:ProjectName} src/main.cc)",
+      "",
+      "target_sources(${1:ProjectName}",
+      "\tPRIVATE",
+      "\t\t\\${SOURCES}",
+      "\tPRIVATE",
+      "\t\tFILE_SET CXX_MODULES FILES",
+      "\t\t\t\\${MODULES}",
+      ")"
+    ],
+    "description": "Генерация CMakeLists.txt (C++23, .cc + .h)"
   }
 }
